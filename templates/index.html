@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>JD Analyzer</h1>
+        <p class="subtitle">Paste a job description and your resume — get a personalized study roadmap</p>
+
+        <!-- Step 1: Paste JD -->
+        <div class="card" id="step1">
+            <h2>Step 1 — Paste the Job Description</h2>
+            <textarea id="jd-input" placeholder="Paste the full job description here..."></textarea>
+            <button onclick="analyzeJD()">Extract Skills</button>
+        </div>
+
+        <!-- Skills output -->
+        <div class="card hidden" id="skills-section">
+            <h2>Skills Required</h2>
+            <div id="skills-output"></div>
+
+            <!-- Step 2: Paste Resume -->
+            <h2>Step 2 — Paste Your Resume</h2>
+            <textarea id="resume-input" placeholder="Paste your resume text here..."></textarea>
+            <button onclick="compareResume()">Find My Gaps</button>
+        </div>
+
+        <!-- Gaps + Roadmap output -->
+        <div class="card hidden" id="roadmap-section">
+            <h2>Your Skill Gaps</h2>
+            <div id="gaps-output"></div>
+
+            <h2>Your Study Roadmap</h2>
+            <div id="roadmap-output"></div>
+        </div>
+
+        <!-- Past Sessions -->
+        <div class="card" id="sessions-section">
+            <h2>Past Sessions</h2>
+            <button onclick="loadSessions()">Load Past Sessions</button>
+            <div id="sessions-output"></div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
