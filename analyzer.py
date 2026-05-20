@@ -1,5 +1,6 @@
 from google import genai
 import json
+import time
 
 
 class JDAnalyzer:
@@ -28,14 +29,13 @@ Return ONLY valid JSON in this exact format:
 Job Description:
 {self.jd_text}
 """
-
+        time.sleep(20)
         response = client.models.generate_content(
             model="gemini-2.0-flash",
             contents=prompt
         )
 
         response_text = response.text.strip()
-
         response_text = response_text.replace("```json", "")
         response_text = response_text.replace("```", "")
         response_text = response_text.strip()
@@ -74,14 +74,13 @@ Skills:
 Resume:
 {self.resume_text}
 """
-
+        time.sleep(20)
         response = client.models.generate_content(
             model="gemini-2.0-flash",
             contents=prompt
         )
 
         response_text = response.text.strip()
-
         response_text = response_text.replace("```json", "")
         response_text = response_text.replace("```", "")
         response_text = response_text.strip()
@@ -118,14 +117,13 @@ Return ONLY valid JSON in this exact format:
 Skill Gaps:
 {gaps_list}
 """
-
+        time.sleep(20)
         response = client.models.generate_content(
             model="gemini-2.0-flash",
             contents=prompt
         )
 
         response_text = response.text.strip()
-
         response_text = response_text.replace("```json", "")
         response_text = response_text.replace("```", "")
         response_text = response_text.strip()
@@ -133,3 +131,46 @@ Skill Gaps:
         roadmap = json.loads(response_text)
 
         return roadmap
+
+
+# Inheritance + Polymorphism example
+class EnhancedAnalyzer(JDAnalyzer):
+
+    def __init__(self, jd_text, company_name):
+        super().__init__(jd_text)
+        self.company_name = company_name
+
+    def extract_skills(self, api_key):
+
+        client = genai.Client(api_key=api_key)
+
+        prompt = f"""
+Extract skills from this job description at {self.company_name}.
+
+Return ONLY valid JSON in this exact format:
+
+[
+  {{
+    "name": "Python",
+    "category": "required",
+    "in_resume": false
+  }}
+]
+
+Job Description:
+{self.jd_text}
+"""
+        time.sleep(20)
+        response = client.models.generate_content(
+            model="gemini-2.0-flash",
+            contents=prompt
+        )
+
+        response_text = response.text.strip()
+        response_text = response_text.replace("```json", "")
+        response_text = response_text.replace("```", "")
+        response_text = response_text.strip()
+
+        self._skills = json.loads(response_text)
+
+        return self._skills
