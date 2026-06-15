@@ -17,6 +17,7 @@ and generates a personalized study roadmap.
 5. Add your Anthropic API key in `app.py`
 6. Run: `python app.py`
 7. Open: http://127.0.0.1:5000
+8. DEPLOYED AT: jd-analyzer-txmt.onrender.com
 
 ## Features
 - Extracts required and preferred skills from any JD
